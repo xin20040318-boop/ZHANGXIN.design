@@ -1,0 +1,1507 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>慢选 — 少一点打扰，多一点笃定</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;600;700&family=Noto+Serif+SC:wght@600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,400&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app-shell" id="appShell">
+    <!-- Fixed Top Navigation Bar -->
+    <header class="top-header" id="topHeader"></header>
+
+    <!-- Toast -->
+    <div class="toast-pill" id="toastPill"></div>
+
+    <!-- Main Scrollable Content -->
+    <main class="main-content has-subtitle" id="mainContent">
+
+      <!-- 1. HOME SCREEN (标准模式 & 纯净适老) -->
+      <section class="view-screen is-active" id="view-home">
+        <!-- Standard Mode Home -->
+        <div class="mode-std">
+          <button class="search-bar" type="button" onclick="navigateTo('search')">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="11" cy="11" r="7" />
+              <line x1="20" y1="20" x2="16.2" y2="16.2" />
+            </svg>
+            <span>搜索你真正需要的好物</span>
+          </button>
+
+          <div class="sage-card">
+            <div class="sage-card-header">
+              <span class="sage-card-title">信息流，由你做主</span>
+              <button type="button" onclick="navigateTo('filter')" aria-label="筛选设置">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+                  <line x1="4" y1="7" x2="20" y2="7" />
+                  <circle cx="9" cy="7" r="2" fill="#E8EEE4" />
+                  <line x1="4" y1="17" x2="20" y2="17" />
+                  <circle cx="15" cy="17" r="2" fill="#E8EEE4" />
+                </svg>
+              </button>
+            </div>
+
+            <div class="control-row">
+              <span class="control-label">净化等级</span>
+              <div class="segmented-group" data-group="purify">
+                <button class="segmented-btn" type="button" data-val="标准" onclick="setPurify('标准')">标准</button>
+                <button class="segmented-btn is-active-dark" type="button" data-val="轻净化" onclick="setPurify('轻净化')">轻净化</button>
+                <button class="segmented-btn" type="button" data-val="纯净" onclick="setPurify('纯净')">纯净</button>
+              </div>
+            </div>
+
+            <div class="control-row">
+              <span class="control-label">信息密度</span>
+              <div class="segmented-group" data-group="density">
+                <button class="segmented-btn" type="button" data-val="舒适" onclick="setDensity('舒适')">舒适</button>
+                <button class="segmented-btn is-active-light" type="button" data-val="适中" onclick="setDensity('适中')">适中</button>
+                <button class="segmented-btn" type="button" data-val="丰富" onclick="setDensity('丰富')">丰富</button>
+              </div>
+            </div>
+
+            <div class="sage-card-footer">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 3l7 3v5c0 4.6-3 8.4-7 10-4-1.6-7-5.4-7-10V6l7-3z" />
+                <polyline points="9 12 11 14 15 10" />
+              </svg>
+              <span>广告减量 · 订阅优先 · 无弹窗打断</span>
+            </div>
+          </div>
+
+          <div class="chip-row">
+            <button class="filter-chip is-active" type="button" onclick="selectHomeChip(this)">已订阅</button>
+            <button class="filter-chip" type="button" onclick="selectHomeChip(this)">安心家居</button>
+            <button class="filter-chip" type="button" onclick="selectHomeChip(this)">小家电</button>
+            <button class="filter-chip" type="button" onclick="selectHomeChip(this)">生活家电</button>
+            <button class="filter-chip-plus" type="button" onclick="openModal('modal-subscribe')" aria-label="添加订阅">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+                <line x1="12" y1="5" x2="12" y2="19" />
+                <line x1="5" y1="12" x2="19" y2="12" />
+              </svg>
+            </button>
+          </div>
+
+          <div class="section-head">
+            <h2 class="section-heading">值得慢慢选</h2>
+            <span class="section-sub">按你的订阅排序</span>
+          </div>
+
+          <!-- Product Card 1 -->
+          <article class="product-card">
+            <div class="product-card-flex">
+              <img class="media-img img-square-96" src="images/kettle-white.png" alt="素白恒温电热水壶" />
+              <div class="product-body">
+                <div>
+                  <span class="badge-text">真实体验 · 自费购买</span>
+                  <h3 class="product-title">素白恒温电热水壶</h3>
+                  <p class="product-meta">1.5L · 304不锈钢 · 3档</p>
+                </div>
+                <div class="product-bottom-row">
+                  <span class="price-text">¥169</span>
+                  <button class="btn-soft-sage" type="button" onclick="openDetail('kettle')">看评测 · 比一比</button>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- Product Card 2 (Promo - hidden in 纯净 level) -->
+          <article class="product-card" id="homePromoCard">
+            <div class="product-card-flex">
+              <img class="media-img img-square-96" src="images/kettle-green.png" alt="青禾温控电热水壶" />
+              <div class="product-body">
+                <div>
+                  <button class="badge-text is-promo-link" type="button" onclick="openModal('modal-promo')" title="点击查看推广说明">广告 · 品牌推广</button>
+                  <h3 class="product-title">青禾温控电热水壶</h3>
+                  <p class="product-meta">1.7L · 316不锈钢 · 5档</p>
+                </div>
+                <div class="product-bottom-row">
+                  <span class="price-text">¥219</span>
+                  <button class="btn-soft-sage" type="button" onclick="navigateTo('compare')">看评测 · 比一比</button>
+                </div>
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <!-- Elder / Pure Mode Home -->
+        <div class="mode-elder" style="display:none;">
+          <div class="elder-status-banner">
+            <div class="elder-status-title">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 3l7 3v5c0 4.6-3 8.4-7 10-4-1.6-7-5.4-7-10V6l7-3z" />
+                <polyline points="9 12 11 14 15 10" />
+              </svg>
+              <span>纯净模式已开启</span>
+            </div>
+            <p class="elder-status-desc">不展示广告 · 关闭个性化推荐</p>
+          </div>
+
+          <div class="assist-btn-row">
+            <button class="assist-btn" type="button" onclick="showToast('正在为您朗读本页内容')">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" />
+                <path d="M15.5 8.5a5 5 0 0 1 0 7" />
+                <path d="M18.5 5.5a9 9 0 0 1 0 13" />
+              </svg>
+              <span>朗读本页</span>
+            </button>
+            <button class="assist-btn" type="button" onclick="navigateTo('help')">使用帮助</button>
+          </div>
+
+          <div class="elder-tab-pills">
+            <button class="elder-tab-pill is-active" type="button" onclick="selectElderHomeTab(this)">厨房好物</button>
+            <button class="elder-tab-pill" type="button" onclick="selectElderHomeTab(this)">安心家居</button>
+            <button class="elder-tab-pill" type="button" onclick="selectElderHomeTab(this)">日常日用</button>
+          </div>
+
+          <div class="section-head">
+            <h2 class="section-heading">订阅与常购</h2>
+            <div class="section-actions">
+              <button class="mini-pill-btn" type="button" onclick="navigateTo('subscriptions')">管理订阅</button>
+              <button class="mini-pill-btn" type="button" onclick="navigateTo('search')">搜索</button>
+            </div>
+          </div>
+
+          <article class="product-card" style="padding:14px;">
+            <div class="product-card-flex">
+              <img class="media-img img-square-116" src="images/kettle-white.png" alt="素白恒温电热水壶" />
+              <div class="product-body">
+                <div>
+                  <h3 class="product-title" style="font-size:18px; line-height:1.35;">素白恒温<br />电热水壶</h3>
+                  <p class="product-meta" style="font-size:13px; margin-top:4px;">1.5升 · 自动断电</p>
+                </div>
+                <div class="price-text" style="font-size:22px; margin-top:8px;">¥169</div>
+              </div>
+            </div>
+            <p class="product-meta" style="margin-top:10px; font-size:13px;">烧开自动断电</p>
+            <button class="btn-soft-sage is-full" style="font-size:15px;" type="button" onclick="openDetail('kettle')">看评测 · 比一比</button>
+          </article>
+
+          <button class="btn-primary-green is-full" type="button" onclick="navigateTo('help')">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M3 18v-6a9 9 0 0 1 18 0v6" />
+              <path d="M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3zM3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3z" />
+            </svg>
+            <span>客服 / 售后</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- 2. CATEGORY SCREEN (分类) -->
+      <section class="view-screen" id="view-category">
+        <!-- Standard Mode Category -->
+        <div class="mode-std">
+          <button class="search-bar is-white" type="button" onclick="navigateTo('search')">
+            <span class="search-bar-left" style="font-weight:500; color:var(--text-muted); font-size:13px;">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="11" cy="11" r="7" />
+                <line x1="20" y1="20" x2="16.2" y2="16.2" />
+              </svg>
+              <span>搜索商品或分类</span>
+            </span>
+          </button>
+
+          <div class="toggle-row">
+            <div class="toggle-title">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 3l7 3v5c0 4.6-3 8.4-7 10-4-1.6-7-5.4-7-10V6l7-3z" />
+                <polyline points="9 12 11 14 15 10" />
+              </svg>
+              <span>仅看非广告商品</span>
+            </div>
+            <button class="switch-btn is-on" type="button" onclick="toggleSwitch(this)" aria-label="仅看非广告商品开关">
+              <span class="switch-knob"></span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Elder Mode Category Top -->
+        <div class="mode-elder" style="display:none;">
+          <div class="toggle-row" style="justify-content:flex-start; gap:8px;">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 3l7 3v5c0 4.6-3 8.4-7 10-4-1.6-7-5.4-7-10V6l7-3z" />
+              <polyline points="9 12 11 14 15 10" />
+            </svg>
+            <span style="font-size:13px; font-weight:700;">纯净分类：不展示推广商品</span>
+          </div>
+
+          <div class="assist-btn-row cols-3">
+            <button class="assist-btn" style="font-size:13px;" type="button" onclick="showToast('正在为您朗读分类页')">朗读本页</button>
+            <button class="assist-btn is-sage" style="font-size:14px;" type="button" onclick="navigateTo('search')">搜索</button>
+            <button class="assist-btn is-sage" style="font-size:13px;" type="button" onclick="navigateTo('help')">使用帮助</button>
+          </div>
+        </div>
+
+        <button class="btn-primary-green is-full" style="height:40px; font-size:13px;" type="button" onclick="navigateTo('all-products')">
+          <span>浏览全部商品库</span>
+          <span>›</span>
+        </button>
+
+        <div class="cat-chip-grid">
+          <button class="cat-pill" type="button" onclick="navigateTo('filter')">居家生活</button>
+          <button class="cat-pill" type="button" onclick="navigateTo('filter')">数码家电</button>
+          <button class="cat-pill" type="button" onclick="navigateTo('filter')">服饰穿戴</button>
+          <button class="cat-pill" type="button" onclick="navigateTo('filter')">个护健康</button>
+          <button class="cat-pill" type="button" onclick="navigateTo('filter')">日用百货</button>
+          <button class="cat-pill" type="button" onclick="navigateTo('filter')">厨房饮食</button>
+        </div>
+
+        <div class="cat-index en-title">01 / 06</div>
+        <h2 class="cat-section-title">居家生活</h2>
+        <p class="cat-section-desc">从整理房间到睡个好觉</p>
+
+        <div class="cat-tile-grid">
+          <button class="cat-tile-card" type="button" onclick="openDetail('folding-box')">
+            <img class="media-img img-cat-tile" src="images/cat-storage.png" alt="收纳整理" />
+            <div class="cat-tile-label">收纳整理</div>
+          </button>
+          <button class="cat-tile-card" type="button" onclick="navigateTo('all-products')">
+            <img class="media-img img-cat-tile" src="images/cat-bedding.png" alt="寝具床品" />
+            <div class="cat-tile-label">寝具床品</div>
+          </button>
+          <button class="cat-tile-card" type="button" onclick="navigateTo('all-products')">
+            <img class="media-img img-cat-tile" src="images/cat-lamp.png" alt="照明灯具" />
+            <div class="cat-tile-label">照明灯具</div>
+          </button>
+          <button class="cat-tile-card" type="button" onclick="navigateTo('all-products')">
+            <img class="media-img img-cat-tile" src="images/cat-diffuser.png" alt="绿植香氛" />
+            <div class="cat-tile-label">绿植香氛</div>
+          </button>
+          <button class="cat-tile-card" type="button" onclick="navigateTo('all-products')">
+            <img class="media-img img-cat-tile" src="images/cat-mop.png" alt="清洁工具" />
+            <div class="cat-tile-label">清洁工具</div>
+          </button>
+          <button class="cat-tile-card" type="button" onclick="navigateTo('all-products')">
+            <img class="media-img img-cat-tile" src="images/cat-towels.png" alt="卫浴软装" />
+            <div class="cat-tile-label">卫浴软装</div>
+          </button>
+        </div>
+
+        <div class="cat-index en-title">02 / 06</div>
+        <h2 class="cat-section-title">数码家电</h2>
+        <p class="cat-section-desc">顺手耐用，不堆冗余功能</p>
+        <div class="cat-tile-grid">
+          <button class="cat-tile-card" type="button" onclick="navigateTo('search')">
+            <img class="media-img img-cat-tile" src="images/kettle-white.png" alt="烧水壶" />
+            <div class="cat-tile-label">烧水壶</div>
+          </button>
+          <button class="cat-tile-card" type="button" onclick="navigateTo('filter')">
+            <img class="media-img img-cat-tile" src="images/kettle-green.png" alt="厨房小电" />
+            <div class="cat-tile-label">厨房小电</div>
+          </button>
+        </div>
+      </section>
+
+      <!-- 3. SEARCH RESULTS SCREEN (搜索结果) -->
+      <section class="view-screen" id="view-search">
+        <button class="search-bar is-white" type="button" onclick="showToast('当前关键词：电热水壶')">
+          <span class="search-bar-left">电热水壶</span>
+          <span class="search-bar-action">换关键词 ›</span>
+        </button>
+
+        <!-- Standard Mode Filter Banner -->
+        <div class="mode-std">
+          <div class="toggle-row">
+            <div class="toggle-label-group">
+              <span class="toggle-title">过滤直播与推广</span>
+              <span class="toggle-sub">保留普通商品和真实体验</span>
+            </div>
+            <button class="switch-btn is-on" type="button" onclick="toggleSwitch(this)" aria-label="过滤直播与推广开关">
+              <span class="switch-knob"></span>
+            </button>
+          </div>
+          <div class="section-head" style="margin-top:14px;">
+            <h2 class="section-heading">商品结果</h2>
+            <span class="section-sub">2 件商品</span>
+          </div>
+        </div>
+
+        <!-- Elder Mode Assist Banner -->
+        <div class="mode-elder" style="display:none;">
+          <div class="assist-btn-row">
+            <button class="assist-btn" type="button" onclick="showToast('正在为您朗读搜索结果')">朗读本页</button>
+            <button class="assist-btn" type="button" onclick="navigateTo('help')">使用帮助</button>
+          </div>
+          <div class="toggle-row" style="justify-content:flex-start;">
+            <span style="font-size:13px; font-weight:700; color:var(--text-heading);">已过滤直播与推广</span>
+          </div>
+          <div class="section-head" style="margin-top:14px;">
+            <h2 class="section-heading">找到 2 件商品</h2>
+          </div>
+        </div>
+
+        <article class="product-card">
+          <div class="product-card-flex">
+            <img class="media-img img-square-96" src="images/kettle-white.png" alt="素白恒温电热水壶" />
+            <div class="product-body">
+              <div>
+                <h3 class="product-title">素白恒温电热水壶</h3>
+                <p class="product-meta">1.5L · 304不锈钢 · 3档温控</p>
+              </div>
+              <div class="price-text" style="margin-top:6px;">¥169</div>
+              <div class="product-bottom-row" style="margin-top:6px;">
+                <button class="btn-soft-sage" type="button" onclick="openDetail('kettle')">看评测</button>
+                <button class="btn-primary-green is-sm" type="button" onclick="toggleCompareItem(this)">已加入 ✓</button>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <article class="product-card">
+          <div class="product-card-flex">
+            <img class="media-img img-square-96" src="images/kettle-green.png" alt="青禾温控电热水壶" />
+            <div class="product-body">
+              <div>
+                <h3 class="product-title">青禾温控电热水壶</h3>
+                <p class="product-meta">1.7L · 316不锈钢 · 5档温控</p>
+              </div>
+              <div class="price-text" style="margin-top:6px;">¥219</div>
+              <div class="product-bottom-row" style="margin-top:6px;">
+                <button class="btn-soft-sage" type="button" onclick="navigateTo('compare')">看评测</button>
+                <button class="btn-primary-green is-sm" type="button" onclick="toggleCompareItem(this)">已加入 ✓</button>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <p class="mode-elder product-meta" style="display:none; margin-top:12px;">仅显示普通商品与真实体验</p>
+      </section>
+
+      <!-- 4. PRODUCT DETAIL SCREEN (评测与商品 / 商品详情 / 折叠收纳箱) -->
+      <section class="view-screen" id="view-detail">
+        <!-- Kettle Detail -->
+        <div id="detail-kettle">
+          <!-- Standard Mode Detail -->
+          <div class="mode-std">
+            <div class="hero-wrap">
+              <span class="hero-floating-tag">真实体验 · 非广告</span>
+              <img class="media-img img-hero-detail" src="images/kettle-white-hero.png" alt="素白恒温电热水壶主图" />
+            </div>
+
+            <h2 class="product-title" style="font-size:19px;">素白恒温电热水壶</h2>
+            <p class="product-meta">1.5L · 304不锈钢 · 3档温控</p>
+            <div class="price-inline-row">
+              <span class="price-text" style="font-size:22px;">¥169</span>
+              <span class="product-meta">明码标价 · 不凑单、不捆绑</span>
+            </div>
+
+            <div class="spec-card">
+              <h3 class="spec-card-title">核心规格</h3>
+              <div class="spec-row is-zebra">
+                <span class="spec-key">容量</span>
+                <span class="spec-val">1.5L</span>
+              </div>
+              <div class="spec-row">
+                <span class="spec-key">内胆材质</span>
+                <span class="spec-val">304不锈钢</span>
+              </div>
+              <div class="spec-row is-zebra">
+                <span class="spec-key">温控 / 安全</span>
+                <span class="spec-val">3档 / 烧开自动断电</span>
+              </div>
+            </div>
+
+            <div class="spec-card">
+              <h3 class="spec-card-title">真实评价</h3>
+              <div class="review-tabs">
+                <button class="review-tab is-active" type="button" onclick="selectReviewTab(this, 'buyer')">真实买家</button>
+                <button class="review-tab" type="button" onclick="selectReviewTab(this, 'spec')">参数体验</button>
+              </div>
+              <div id="review-content-buyer">
+                <p class="product-meta" style="margin-bottom:4px;">小禾 · 自费购买 · 使用30天</p>
+                <p style="font-size:13px; color:var(--text-heading);">一键烧水，清洗方便；3档温控适合日常使用。</p>
+              </div>
+              <div id="review-content-spec" style="display:none;">
+                <p class="product-meta" style="margin-bottom:4px;">实验室实测 · 噪音与保温</p>
+                <p style="font-size:13px; color:var(--text-heading);">煮沸耗时约 4 分 20 秒，双层防烫壶身表面温度低于 42°C。</p>
+              </div>
+            </div>
+
+            <button class="link-bar-btn" type="button" onclick="navigateTo('compare')">
+              <span>核心参数与同类对比</span>
+              <span>查看 →</span>
+            </button>
+          </div>
+
+          <!-- Elder Mode Detail -->
+          <div class="mode-elder" style="display:none;">
+            <div class="hero-wrap">
+              <img class="media-img img-hero-detail" src="images/kettle-white-hero.png" alt="素白恒温电热水壶主图" />
+            </div>
+
+            <h2 class="product-title" style="font-size:21px;">素白恒温电热水壶</h2>
+            <div class="price-inline-row">
+              <span class="price-text" style="font-size:24px;">¥169</span>
+            </div>
+
+            <div class="spec-card">
+              <div class="spec-row">
+                <span class="spec-key">容量</span>
+                <span class="spec-val">1.5 升</span>
+              </div>
+              <div class="spec-row">
+                <span class="spec-key">材质</span>
+                <span class="spec-val">304 不锈钢</span>
+              </div>
+              <div class="spec-row">
+                <span class="spec-key">安全</span>
+                <span class="spec-val">烧开自动断电</span>
+              </div>
+            </div>
+
+            <div class="sage-card">
+              <h3 class="sage-card-title" style="margin-bottom:6px;">自购体验</h3>
+              <p style="font-size:14px; color:var(--text-heading);">一键烧水，清洗方便。</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Folding Box Detail -->
+        <div id="detail-folding-box" style="display:none;">
+          <div class="spec-card">
+            <div class="mode-std">
+              <span class="badge-pill">真实体验</span>
+              <h2 class="product-title" style="font-size:22px; margin-top:4px;">折叠收纳箱</h2>
+              <div class="price-inline-row">
+                <span class="price-text" style="font-size:24px;">¥59</span>
+              </div>
+              <p class="product-meta" style="margin-bottom:6px;">核心参数 · 评分（示例）</p>
+              <p style="font-size:15px; font-weight:600; color:var(--text-heading); margin-bottom:4px;">42 L · 可叠放</p>
+              <p style="font-size:15px; font-weight:600; color:var(--text-heading); margin-bottom:10px;">4.7 / 5</p>
+              <p class="product-meta" style="font-weight:600; color:var(--green-primary); margin-bottom:4px;">比较时留意</p>
+              <p style="font-size:14px; color:var(--text-heading); margin-bottom:16px;">打开就能装，闲置可折平</p>
+              <p class="product-meta" style="margin-bottom:10px;">价格和内容仅供原型演示</p>
+              <button class="btn-primary-green is-full" type="button" onclick="goBack()">返回浏览</button>
+            </div>
+            <div class="mode-elder" style="display:none;">
+              <span class="badge-pill">日常精选</span>
+              <h2 class="product-title" style="font-size:22px; margin-top:4px;">折叠收纳箱</h2>
+              <div class="price-inline-row">
+                <span class="price-text" style="font-size:24px;">¥59</span>
+              </div>
+              <p style="font-size:14px; font-weight:700; color:var(--green-primary); margin-bottom:6px;">为什么值得看看</p>
+              <p style="font-size:15px; color:var(--text-heading); margin-bottom:18px;">打开就能装，闲置可折平</p>
+              <p class="product-meta" style="margin-bottom:10px;">价格和内容仅供原型演示</p>
+              <button class="btn-primary-green is-full" type="button" onclick="goBack()">返回浏览</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 5. COMPARE / SELECTION LIST SCREEN (选购清单 / 商品对比) -->
+      <section class="view-screen" id="view-compare">
+        <div class="mode-std">
+          <div class="toggle-row" style="justify-content:flex-start; gap:10px; font-size:12px; font-weight:600;">
+            <span>看评测</span>
+            <span>›</span>
+            <span>比参数</span>
+            <span>›</span>
+            <span>去结算</span>
+          </div>
+        </div>
+
+        <div class="mode-elder" style="display:none;">
+          <div class="assist-btn-row">
+            <button class="assist-btn" type="button" onclick="showToast('正在为您朗读对比参数')">朗读本页</button>
+            <button class="assist-btn" type="button" onclick="navigateTo('help')">使用帮助</button>
+          </div>
+        </div>
+
+        <div class="section-head">
+          <span class="section-heading" style="font-size:14px;">已选 <strong id="compareCount">2</strong> 件</span>
+          <button class="mini-pill-btn" id="diffOnlyBtn" type="button" onclick="toggleDiffOnly()">仅看差异</button>
+        </div>
+
+        <div class="compare-card">
+          <div class="compare-header-grid">
+            <div></div>
+            <div class="compare-col-card" id="col-subai">
+              <img class="media-img img-compare-thumb" src="images/kettle-white.png" alt="素白恒温壶" />
+              <div class="product-title" style="font-size:13px; margin-top:4px;">素白恒温壶</div>
+              <div class="price-text" style="font-size:15px;">¥169</div>
+              <button class="btn-soft-sage" style="height:28px; width:100%;" type="button" onclick="removeCompareCol('subai')">移除</button>
+            </div>
+            <div class="compare-col-card" id="col-qinghe">
+              <img class="media-img img-compare-thumb" src="images/kettle-green.png" alt="青禾温控壶" />
+              <div class="product-title" style="font-size:13px; margin-top:4px;">青禾温控壶</div>
+              <div class="price-text" style="font-size:15px;">¥219</div>
+              <button class="btn-soft-sage" style="height:28px; width:100%;" type="button" onclick="removeCompareCol('qinghe')">移除</button>
+            </div>
+          </div>
+
+          <div class="compare-row is-zebra" data-diff="true">
+            <span class="compare-row-label">容量</span>
+            <span class="compare-row-val">1.5 升</span>
+            <span class="compare-row-val">1.7 升</span>
+          </div>
+          <div class="compare-row" data-diff="true">
+            <span class="compare-row-label">内胆</span>
+            <span class="compare-row-val">304 不锈钢</span>
+            <span class="compare-row-val">316 不锈钢</span>
+          </div>
+          <div class="compare-row is-zebra" data-diff="true">
+            <span class="compare-row-label">温控</span>
+            <span class="compare-row-val">3 档</span>
+            <span class="compare-row-val">5 档</span>
+          </div>
+          <div class="compare-row" data-diff="true">
+            <span class="compare-row-label">保修</span>
+            <span class="compare-row-val">1 年</span>
+            <span class="compare-row-val">2 年</span>
+          </div>
+          <div class="compare-row is-zebra" data-diff="false">
+            <span class="compare-row-label">自动断电</span>
+            <span class="compare-row-val">支持</span>
+            <span class="compare-row-val">支持</span>
+          </div>
+        </div>
+
+        <button class="btn-soft-sage is-full" type="button" onclick="navigateTo('all-products')">+ 继续挑选</button>
+      </section>
+
+      <!-- 6. ORDER CONFIRMATION SCREEN (确认订单 / 核对订单) -->
+      <section class="view-screen" id="view-order">
+        <div class="mode-elder" style="display:none;">
+          <div class="assist-btn-row">
+            <button class="assist-btn" type="button" onclick="showToast('正在为您朗读订单信息')">朗读本页</button>
+            <button class="assist-btn" type="button" onclick="navigateTo('help')">使用帮助</button>
+          </div>
+        </div>
+
+        <div class="spec-card">
+          <h3 class="spec-card-title">收货信息</h3>
+          <p style="font-size:15px; font-weight:600; color:var(--text-heading);">陈女士 · 138****0000</p>
+          <p class="product-meta" style="margin-top:4px;">示例地址：青禾路 18 号</p>
+        </div>
+
+        <div class="product-card">
+          <div class="product-card-flex" style="align-items:center;">
+            <img class="media-img img-square-76" src="images/kettle-white.png" alt="素白恒温电热水壶" />
+            <div class="product-body">
+              <h3 class="product-title">素白恒温电热水壶</h3>
+              <p class="product-meta">米白色 · 1.5L · 1 件</p>
+              <div class="price-text" style="margin-top:6px;">¥169</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Standard Order Breakdown -->
+        <div class="mode-std">
+          <div class="spec-card">
+            <h3 class="spec-card-title">费用明细</h3>
+            <div class="spec-row" style="padding:4px 0;">
+              <span class="spec-key">商品金额</span>
+              <span class="spec-val">¥169</span>
+            </div>
+            <div class="spec-row" style="padding:4px 0;">
+              <span class="spec-key">配送运费</span>
+              <span class="spec-val">¥0</span>
+            </div>
+            <div class="spec-row" style="padding:8px 0 0; font-size:15px;">
+              <span class="spec-val">应付总价</span>
+              <span class="price-text">¥169</span>
+            </div>
+          </div>
+
+          <div class="sage-card">
+            <h3 class="sage-card-title" style="font-size:14px; margin-bottom:6px;">配送与售后</h3>
+            <p class="product-meta" style="color:var(--text-secondary);">符合条件可 7 天无理由退货</p>
+            <p class="product-meta" style="color:var(--text-secondary);">不含默认付费服务</p>
+          </div>
+        </div>
+
+        <!-- Elder Order Summary -->
+        <div class="mode-elder" style="display:none;">
+          <div class="order-total-sage">
+            <div class="order-total-row">
+              <span style="font-size:17px; font-weight:700;">应付总价</span>
+              <span class="price-text" style="font-size:24px;">¥169</span>
+            </div>
+            <p class="product-meta" style="margin-top:6px; font-size:13px;">商品 ¥169，运费 ¥0</p>
+          </div>
+
+          <div class="spec-card">
+            <h3 class="spec-card-title">售后保障</h3>
+            <p style="font-size:14px; color:var(--text-secondary);">符合条件可 7 天无理由退货</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- 7. ME / PROFILE SCREEN (我的) -->
+      <section class="view-screen" id="view-me">
+        <!-- Standard Mode Profile -->
+        <div class="mode-std">
+          <div class="profile-row">
+            <img class="media-img img-avatar" src="images/avatar-linhe.png" alt="林禾头像" />
+            <div>
+              <div class="profile-name">林禾</div>
+              <div class="profile-bio">按自己的节奏挑选</div>
+            </div>
+          </div>
+
+          <div class="sage-card">
+            <div class="sage-card-header">
+              <span class="sage-card-title">我的信息流偏好</span>
+              <span class="section-sub">点按即可调整</span>
+            </div>
+            <div class="control-row">
+              <span class="control-label">净化等级</span>
+              <div class="segmented-group" data-group="purify">
+                <button class="segmented-btn" type="button" data-val="标准" onclick="setPurify('标准')">标准</button>
+                <button class="segmented-btn is-active-dark" type="button" data-val="轻净化" onclick="setPurify('轻净化')">轻净化</button>
+                <button class="segmented-btn" type="button" data-val="纯净" onclick="setPurify('纯净')">纯净</button>
+              </div>
+            </div>
+            <div class="control-row" style="margin-bottom:0;">
+              <span class="control-label">信息密度</span>
+              <div class="segmented-group" data-group="density">
+                <button class="segmented-btn" type="button" data-val="舒适" onclick="setDensity('舒适')">舒适</button>
+                <button class="segmented-btn is-active-light" type="button" data-val="适中" onclick="setDensity('适中')">适中</button>
+                <button class="segmented-btn" type="button" data-val="丰富" onclick="setDensity('丰富')">丰富</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="spec-card">
+            <h3 class="spec-card-title">我的订单</h3>
+            <div class="order-grid-4">
+              <button class="order-shortcut" type="button" onclick="navigateTo('order')">
+                <span class="order-icon-box">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="2" y="5" width="20" height="14" rx="2" />
+                    <line x1="2" y1="10" x2="22" y2="10" />
+                  </svg>
+                </span>
+                <span>待付款</span>
+              </button>
+              <button class="order-shortcut" type="button" onclick="showToast('暂无待收货订单')">
+                <span class="order-icon-box">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z" />
+                    <polyline points="3.27 6.96 12 12.01 20.73 6.96" />
+                    <line x1="12" y1="22.08" x2="12" y2="12" />
+                  </svg>
+                </span>
+                <span>待收货</span>
+              </button>
+              <button class="order-shortcut" type="button" onclick="openDetail('kettle')">
+                <span class="order-icon-box">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" />
+                    <line x1="8" y1="9" x2="16" y2="9" />
+                    <line x1="8" y1="13" x2="13" y2="13" />
+                  </svg>
+                </span>
+                <span>待评价</span>
+              </button>
+              <button class="order-shortcut" type="button" onclick="navigateTo('help')">
+                <span class="order-icon-box">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                    <polyline points="9 14 4 9 9 4" />
+                    <path d="M20 20v-7a4 4 0 0 0-4-4H4" />
+                  </svg>
+                </span>
+                <span>退换售后</span>
+              </button>
+            </div>
+          </div>
+
+          <h3 class="section-heading" style="margin-bottom:10px;">我的常用功能</h3>
+          <div class="menu-list-card">
+            <button class="menu-list-item" type="button" onclick="navigateTo('compare')">
+              <span class="menu-item-left">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="5" y="4" width="14" height="17" rx="2" />
+                  <path d="M9 4V2h6v2" />
+                  <line x1="9" y1="10" x2="15" y2="10" />
+                  <line x1="9" y1="14" x2="13" y2="14" />
+                </svg>
+                <span>我的选购清单</span>
+              </span>
+              <span class="menu-item-right"><span>已选 2 件</span><span>›</span></span>
+            </button>
+            <button class="menu-list-item" type="button" onclick="navigateTo('subscriptions')">
+              <span class="menu-item-left">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z" />
+                  <path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12" />
+                </svg>
+                <span>自主订阅品类管理</span>
+              </span>
+              <span class="menu-item-right"><span>已订阅4个品类</span><span>›</span></span>
+            </button>
+            <button class="menu-list-item" type="button" onclick="openDetail('kettle')">
+              <span class="menu-item-left">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" />
+                </svg>
+                <span>我发布的真实体验</span>
+              </span>
+              <span class="menu-item-right"><span>›</span></span>
+            </button>
+            <button class="menu-list-item" type="button" onclick="openModal('modal-promo')">
+              <span class="menu-item-left">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M12 3l7 3v5c0 4.6-3 8.4-7 10-4-1.6-7-5.4-7-10V6l7-3z" />
+                  <polyline points="9 12 11 14 15 10" />
+                </svg>
+                <span>广告标识与隐私设置</span>
+              </span>
+              <span class="menu-item-right"><span>›</span></span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Elder Mode Profile -->
+        <div class="mode-elder" style="display:none;">
+          <div class="assist-btn-row">
+            <button class="assist-btn" type="button" onclick="showToast('正在为您朗读个人中心')">朗读本页</button>
+            <button class="assist-btn is-sage" type="button" onclick="navigateTo('help')">使用帮助</button>
+          </div>
+
+          <button class="elder-big-cta" type="button" onclick="navigateTo('help')">
+            <div style="display:flex; align-items:center; gap:12px;">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M3 18v-6a9 9 0 0 1 18 0v6" />
+                <path d="M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3zM3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3z" />
+              </svg>
+              <div>
+                <div class="elder-big-cta-title">联系人工客服</div>
+                <div class="elder-big-cta-sub">一键直连，不排队</div>
+              </div>
+            </div>
+            <span style="font-size:20px;">›</span>
+          </button>
+
+          <button class="elder-big-cta" type="button" onclick="navigateTo('help')">
+            <div style="display:flex; align-items:center; gap:12px;">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="9 14 4 9 9 4" />
+                <path d="M20 20v-7a4 4 0 0 0-4-4H4" />
+              </svg>
+              <div class="elder-big-cta-title">退换与售后进度</div>
+            </div>
+            <span style="font-size:20px;">›</span>
+          </button>
+
+          <h3 class="section-heading" style="margin:16px 0 10px;">常用服务</h3>
+          <div class="elder-service-grid">
+            <button class="elder-service-card" type="button" onclick="navigateTo('order')">
+              <span class="order-icon-box">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z" />
+                </svg>
+              </span>
+              <div style="font-weight:700; font-size:15px;">我的全部订单</div>
+              <div class="product-meta">查看订单</div>
+            </button>
+            <button class="elder-service-card" type="button" onclick="navigateTo('compare')">
+              <span class="order-icon-box">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="5" y="4" width="14" height="17" rx="2" />
+                  <path d="M9 4V2h6v2" />
+                </svg>
+              </span>
+              <div style="font-weight:700; font-size:15px;">我的常买清单</div>
+              <div class="product-meta">找回常用好物</div>
+            </button>
+            <button class="elder-service-card" type="button" onclick="navigateTo('subscriptions')">
+              <span class="order-icon-box">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z" />
+                </svg>
+              </span>
+              <div style="font-weight:700; font-size:15px;">已订阅品类</div>
+              <div class="product-meta">厨房 / 日用 / 家居</div>
+            </button>
+            <button class="elder-service-card" type="button" onclick="showToast('已保持纯净适老大字号显示')">
+              <span class="order-icon-box" style="font-weight:700; font-size:14px;">Aa</span>
+              <div style="font-weight:700; font-size:15px;">字体与语音设置</div>
+              <div class="product-meta">调字大小和语音</div>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- 8. ALL PRODUCTS LIBRARY (全部商品库) -->
+      <section class="view-screen" id="view-all-products">
+        <div class="mode-std">
+          <div class="toggle-row">
+            <div class="toggle-title">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 3l7 3v5c0 4.6-3 8.4-7 10-4-1.6-7-5.4-7-10V6l7-3z" />
+                <polyline points="9 12 11 14 15 10" />
+              </svg>
+              <span>仅看非广告商品</span>
+            </div>
+            <button class="switch-btn is-on" type="button" onclick="toggleSwitch(this)" aria-label="仅看非广告商品开关">
+              <span class="switch-knob"></span>
+            </button>
+          </div>
+        </div>
+
+        <div class="cat-chip-grid" style="margin-top:4px;">
+          <button class="cat-pill" type="button" onclick="navigateTo('filter')">居家生活</button>
+          <button class="cat-pill" type="button" onclick="navigateTo('filter')">数码家电</button>
+          <button class="cat-pill" type="button" onclick="navigateTo('filter')">服饰穿戴</button>
+          <button class="cat-pill" type="button" onclick="navigateTo('filter')">个护健康</button>
+          <button class="cat-pill" type="button" onclick="navigateTo('filter')">日用百货</button>
+          <button class="cat-pill" type="button" onclick="navigateTo('filter')">厨房饮食</button>
+        </div>
+
+        <div class="cat-index en-title">01 / 06</div>
+        <h2 class="cat-section-title">居家生活</h2>
+        <p class="cat-section-desc mode-std">从整理房间到睡个好觉</p>
+        <p class="cat-section-desc mode-elder" style="display:none;">6 件非推广商品</p>
+
+        <!-- All Products Card 1 -->
+        <article class="product-card">
+          <div class="product-card-flex">
+            <img class="media-img img-square-96" src="images/cat-storage.png" alt="折叠收纳箱" />
+            <div class="product-body">
+              <div>
+                <span class="badge-pill mode-std">真实体验</span>
+                <span class="badge-pill mode-elder" style="display:none;">日常精选</span>
+                <h3 class="product-title">折叠收纳箱</h3>
+                <p class="product-meta mode-std">42 L · 可叠放</p>
+                <p class="product-meta mode-elder" style="display:none;">打开就能装，闲置可折平</p>
+              </div>
+              <div class="product-bottom-row">
+                <span class="price-text">¥59</span>
+                <span class="rating-text mode-std">★ 4.7</span>
+              </div>
+              <button class="btn-soft-sage is-full mode-std" style="height:32px; margin-top:8px;" type="button" onclick="openDetail('folding-box')">看评测 · 比一比 ›</button>
+              <button class="btn-primary-green is-full mode-elder" style="display:none; height:36px; margin-top:8px; font-size:13px;" type="button" onclick="openDetail('folding-box')">看详情 ›</button>
+            </div>
+          </div>
+        </article>
+
+        <!-- All Products Card 2 -->
+        <article class="product-card">
+          <div class="product-card-flex">
+            <img class="media-img img-square-96" src="images/cat-bedding.png" alt="纯棉四件套" />
+            <div class="product-body">
+              <div>
+                <span class="badge-pill mode-std">真实体验</span>
+                <span class="badge-pill mode-elder" style="display:none;">日常精选</span>
+                <h3 class="product-title">纯棉四件套</h3>
+                <p class="product-meta mode-std">全棉 · 1.5 m 床适用</p>
+                <p class="product-meta mode-elder" style="display:none;">亲肤透气，四件一套配齐</p>
+              </div>
+              <div class="product-bottom-row">
+                <span class="price-text">¥229</span>
+                <span class="rating-text mode-std">★ 4.8</span>
+              </div>
+              <button class="btn-soft-sage is-full mode-std" style="height:32px; margin-top:8px;" type="button" onclick="openDetail('folding-box')">看评测 · 比一比 ›</button>
+              <button class="btn-primary-green is-full mode-elder" style="display:none; height:36px; margin-top:8px; font-size:13px;" type="button" onclick="openDetail('folding-box')">看详情 ›</button>
+            </div>
+          </div>
+        </article>
+      </section>
+
+      <!-- 9. CATEGORY & FILTER SPLIT SCREEN (分类与筛选) -->
+      <section class="view-screen" id="view-filter">
+        <div style="display:flex; gap:8px; margin-bottom:14px;">
+          <button class="filter-chip is-active" type="button" onclick="this.classList.toggle('is-active')">仅看真实体验</button>
+          <button class="filter-chip is-sage" type="button" onclick="showToast('信息密度：舒适')">密度：舒适</button>
+        </div>
+
+        <div class="split-filter-grid">
+          <div>
+            <div class="filter-col-title">一级品类</div>
+            <div class="l1-stack">
+              <button class="l1-btn" type="button" onclick="selectL1(this)">家居与生活</button>
+              <button class="l1-btn is-active" type="button" onclick="selectL1(this)">厨房与饮食</button>
+              <button class="l1-btn" type="button" onclick="selectL1(this)">数码与家电</button>
+              <button class="l1-btn" type="button" onclick="selectL1(this)">适老专区</button>
+            </div>
+          </div>
+          <div>
+            <div class="filter-col-title">二级品类</div>
+            <div class="l2-panel">
+              <button class="l2-btn" type="button" onclick="selectL2(this)">厨房好物</button>
+              <button class="l2-btn" type="button" onclick="selectL2(this)">锅具刀具</button>
+              <button class="l2-btn is-active" type="button" onclick="selectL2(this)">小家电</button>
+              <button class="l2-btn" type="button" onclick="selectL2(this)">健康粮油</button>
+              <button class="l2-btn" type="button" onclick="selectL2(this)">冲饮茶咖</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="section-head">
+          <h2 class="section-heading" id="filterResultTitle">小家电</h2>
+          <span class="section-sub">浏览结果</span>
+        </div>
+
+        <article class="product-card" onclick="openDetail('kettle')" style="cursor:pointer;">
+          <div class="product-card-flex">
+            <img class="media-img img-square-96" src="images/kettle-white.png" alt="素白恒温电热水壶" />
+            <div class="product-body">
+              <div>
+                <span class="badge-pill">真实体验</span>
+                <h3 class="product-title">素白恒温电热水壶</h3>
+                <p class="product-meta">1.5L · 304不锈钢 · 3档</p>
+              </div>
+              <div class="product-bottom-row">
+                <span></span>
+                <span class="price-text">¥169</span>
+              </div>
+            </div>
+          </div>
+        </article>
+      </section>
+
+      <!-- 10. SUBSCRIPTIONS MANAGEMENT (我的订阅) -->
+      <section class="view-screen" id="view-subscriptions">
+        <div class="chip-row" style="margin-bottom:14px;">
+          <button class="filter-chip is-sage" type="button" onclick="selectSubTab(this)">家居与生活</button>
+          <button class="filter-chip is-active" type="button" onclick="selectSubTab(this)">厨房与饮食</button>
+          <button class="filter-chip is-sage" type="button" onclick="selectSubTab(this)">数码与家电</button>
+          <button class="filter-chip is-sage" type="button" onclick="selectSubTab(this)">适老专区</button>
+        </div>
+
+        <div class="spec-card">
+          <h3 class="spec-card-title" style="font-size:16px; margin-bottom:2px;">厨房与饮食</h3>
+          <p class="product-meta" style="margin-bottom:12px;">点按右侧按钮，添加或取消订阅。</p>
+
+          <div class="sub-row">
+            <span style="font-weight:600; font-size:14px;">厨房好物</span>
+            <button class="sub-btn" type="button" onclick="toggleSubRow(this)">订阅</button>
+          </div>
+          <div class="sub-row">
+            <span style="font-weight:600; font-size:14px;">锅具刀具</span>
+            <button class="sub-btn" type="button" onclick="toggleSubRow(this)">订阅</button>
+          </div>
+          <div class="sub-row">
+            <span style="font-weight:600; font-size:14px;">小家电</span>
+            <button class="sub-btn is-subscribed" type="button" onclick="toggleSubRow(this)">已订阅</button>
+          </div>
+          <div class="sub-row">
+            <span style="font-weight:600; font-size:14px;">健康粮油</span>
+            <button class="sub-btn" type="button" onclick="toggleSubRow(this)">订阅</button>
+          </div>
+          <div class="sub-row">
+            <span style="font-weight:600; font-size:14px;">冲饮茶咖</span>
+            <button class="sub-btn" type="button" onclick="toggleSubRow(this)">订阅</button>
+          </div>
+        </div>
+
+        <div class="sage-card">
+          <h3 class="sage-card-title" style="font-size:14px; margin-bottom:4px;">订阅只由你决定</h3>
+          <p class="product-meta">设置即时保存，不会根据浏览记录自动订阅。</p>
+        </div>
+      </section>
+
+      <!-- 11. HELP & AFTER-SALES (帮助与售后) -->
+      <section class="view-screen" id="view-help">
+        <div class="sage-card">
+          <h3 class="sage-card-title" style="font-size:17px; margin-bottom:4px;">联系客服</h3>
+          <p class="product-meta" style="margin-bottom:12px;">选一种方便你的方式。</p>
+          <div class="assist-btn-row" style="margin-bottom:0;">
+            <button class="btn-primary-green" style="height:44px;" type="button" onclick="showToast('正在连接语音客服')">语音客服</button>
+            <button class="assist-btn" type="button" onclick="showToast('正在为您直连人工客服')">人工客服</button>
+          </div>
+        </div>
+
+        <div class="spec-card">
+          <h3 class="spec-card-title" style="font-size:17px; margin-bottom:4px;">售后与退换</h3>
+          <p class="product-meta" style="margin-bottom:12px;">先看适用条件，再决定。</p>
+          <button class="btn-soft-sage is-full" style="height:40px;" type="button" onclick="showToast('已展开 7 天无理由退换规则')">查看退换说明 ›</button>
+        </div>
+
+        <div class="spec-card">
+          <h3 class="spec-card-title" style="font-size:17px; margin-bottom:10px;">常见问题</h3>
+          <div class="assist-btn-row" style="margin-bottom:12px;">
+            <button class="btn-soft-sage" style="height:40px;" type="button" onclick="setFaq('return')">多久可以退货？</button>
+            <button class="btn-soft-sage" style="height:40px;" type="button" onclick="setFaq('shipping')">运费怎么查？</button>
+          </div>
+          <p id="faqAnswerText" style="font-size:13px; color:var(--text-heading); line-height:1.6;">
+            符合条件的商品，签收后 7 天内可申请退货。具体以订单说明为准。
+          </p>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Fixed Bottom Tab / Action Bar -->
+    <footer class="bottom-bar" id="bottomBar"></footer>
+
+    <!-- Modal 1: 只订阅你需要的 -->
+    <div class="modal-backdrop" id="modal-subscribe" onclick="if(event.target===this) closeModal('modal-subscribe')">
+      <div class="modal-card">
+        <h2 class="modal-title">只订阅你需要的</h2>
+        <p class="modal-sub">不按浏览记录偷偷添加品类。</p>
+        <div class="modal-sub-grid">
+          <button class="modal-sub-pill is-selected" type="button" onclick="toggleModalSub(this, '餐厨')">✓ 餐厨</button>
+          <button class="modal-sub-pill is-selected" type="button" onclick="toggleModalSub(this, '居家')">✓ 居家</button>
+          <button class="modal-sub-pill" type="button" onclick="toggleModalSub(this, '服饰')">+ 服饰</button>
+          <button class="modal-sub-pill" type="button" onclick="toggleModalSub(this, '个护')">+ 个护</button>
+        </div>
+        <p class="product-meta" style="margin-bottom:14px;">随时可取消，设置会为你保留。</p>
+        <button class="btn-primary-green is-full" type="button" onclick="closeModal('modal-subscribe'); showToast('已保存你的订阅偏好')">保存订阅</button>
+        <button class="modal-cancel-btn" type="button" onclick="closeModal('modal-subscribe')">取消</button>
+      </div>
+    </div>
+
+    <!-- Modal 2: 再确认一次，放心选 -->
+    <div class="modal-backdrop" id="modal-confirm" onclick="if(event.target===this) closeModal('modal-confirm')">
+      <div class="modal-card">
+        <h2 class="modal-title" style="margin-bottom:12px;">再确认一次，放心选</h2>
+        <h3 class="product-title" style="font-size:17px;">素白恒温电热水壶</h3>
+        <p class="product-meta" style="margin-bottom:12px;">米白色 / 1.5L / 数量 1</p>
+        <div class="modal-white-box">
+          <p style="font-size:13px; color:var(--text-secondary); margin-bottom:6px;">商品 ¥169 &nbsp;+&nbsp; 运费 ¥0</p>
+          <div style="display:flex; align-items:center; justify-content:space-between;">
+            <span style="font-size:16px; font-weight:700; color:var(--text-heading);">应付合计</span>
+            <span class="price-text" style="font-size:20px;">¥169</span>
+          </div>
+        </div>
+        <p class="product-meta" style="margin-bottom:14px;">无捆绑商品 · 无默认付费服务</p>
+        <button class="btn-primary-green is-full" type="button" onclick="closeModal('modal-confirm'); showToast('已完成下单演示'); navigateTo('home')">确认信息，完成演示</button>
+        <button class="modal-cancel-btn" type="button" onclick="closeModal('modal-confirm')">返回再想想</button>
+      </div>
+    </div>
+
+    <!-- Modal 3: 关于这条推广 -->
+    <div class="modal-backdrop" id="modal-promo" onclick="if(event.target===this) closeModal('modal-promo')">
+      <div class="modal-card">
+        <h2 class="modal-title" style="margin-bottom:10px;">关于这条推广</h2>
+        <span class="badge-pill is-promo" style="margin-bottom:10px;">广告 · 品牌推广</span>
+        <p style="font-size:14px; color:var(--text-heading); line-height:1.6; margin-bottom:16px;">
+          青禾品牌付费展示。此标签不是平台推荐，也不是买家评测。
+        </p>
+        <button class="btn-primary-green is-full" type="button" onclick="blockPromoCard()">屏蔽这条推广</button>
+        <button class="modal-cancel-btn" type="button" onclick="closeModal('modal-promo')">暂不屏蔽</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const state = {
+      view: 'home',
+      history: [],
+      elderMode: false,
+      purifyLevel: '轻净化',
+      densityLevel: '适中',
+      detailType: 'kettle',
+      diffOnly: false,
+      compareCount: 2,
+      promoBlocked: false
+    };
+
+    const swapIcon = `
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <polyline points="17 2 21 6 17 10" />
+        <line x1="3" y1="6" x2="21" y2="6" />
+        <polyline points="7 22 3 18 7 14" />
+        <line x1="21" y1="18" x2="3" y2="18" />
+      </svg>`;
+
+    const backChevron = `
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+        <polyline points="15 18 9 12 15 6" />
+      </svg>`;
+
+    const tabIcons = {
+      home: `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5L12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>`,
+      category: `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>`,
+      compare: `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4V2h6v2"/><line x1="9" y1="10" x2="15" y2="10"/><line x1="9" y1="14" x2="13" y2="14"/></svg>`,
+      me: `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-3.8 3.6-6 8-6s8 2.2 8 6"/></svg>`
+    };
+
+    function renderHeader() {
+      const header = document.getElementById('topHeader');
+      const main = document.getElementById('mainContent');
+      const e = state.elderMode;
+      const modePill = `<button class="mode-toggle-btn" type="button" onclick="toggleElderMode()"><span>${e ? '标准模式' : '纯净适老'}</span>${swapIcon}</button>`;
+
+      let leftHtml = '';
+      let rightHtml = modePill;
+      let subtitle = '';
+
+      switch (state.view) {
+        case 'home':
+          leftHtml = `<h1 class="page-title is-brand">慢选</h1>`;
+          rightHtml = `<button class="mode-toggle-btn" type="button" onclick="toggleElderMode()"><span>${e ? '纯净适老 ⇄ 切换' : '标准模式 切换纯净'}</span>${e ? '' : swapIcon}</button>`;
+          subtitle = e ? '' : '少一点打扰，多一点笃定。';
+          break;
+        case 'category':
+          leftHtml = `<h1 class="page-title">分类</h1>`;
+          rightHtml = `<button class="mode-toggle-btn" type="button" onclick="toggleElderMode()"><span>${e ? '标准模式' : '切换纯净适老'}</span>${swapIcon}</button>`;
+          break;
+        case 'me':
+          leftHtml = `<h1 class="page-title">我的</h1>`;
+          break;
+        case 'search':
+          leftHtml = `<button class="back-btn" type="button" onclick="goBack()" aria-label="返回">${backChevron}</button><h1 class="page-title is-sub">搜索结果</h1>`;
+          break;
+        case 'detail':
+          if (state.detailType === 'folding-box') {
+            leftHtml = `<button class="back-btn" type="button" onclick="goBack()" aria-label="返回">${backChevron}</button><h1 class="page-title is-sub">${e ? '日常精选' : '真实体验'}</h1>`;
+          } else {
+            leftHtml = `<button class="back-btn" type="button" onclick="goBack()" aria-label="返回">${backChevron}</button><h1 class="page-title is-sub">${e ? '商品详情' : '评测与商品'}</h1>`;
+            rightHtml = `<button class="header-action-pill" type="button" onclick="navigateTo('compare')">选购清单</button>`;
+            subtitle = e ? '纯净适老 · 不含广告' : '';
+          }
+          break;
+        case 'compare':
+          leftHtml = `<button class="back-btn" type="button" onclick="goBack()" aria-label="返回">${backChevron}</button><h1 class="page-title is-sub">${e ? '商品对比' : '选购清单'}</h1>`;
+          break;
+        case 'order':
+          leftHtml = `<button class="back-btn" type="button" onclick="goBack()" aria-label="返回">${backChevron}</button><h1 class="page-title is-sub">${e ? '核对订单' : '确认订单'}</h1>`;
+          subtitle = e ? '' : '标准模式 · 下单前核对信息';
+          break;
+        case 'all-products':
+          leftHtml = `<button class="back-pill-btn" type="button" onclick="goBack()">‹ 分类</button>`;
+          header.innerHTML = `
+            <div class="top-header-row">${leftHtml}${rightHtml}</div>
+            <h1 class="page-title" style="margin-top:8px;">全部商品库</h1>
+            <p class="page-subtitle">${e ? '日常精选 · 不展示推广商品' : '6 大品类 · 价格与评分为原型示例'}</p>
+          `;
+          main.style.paddingTop = '122px';
+          return;
+        case 'filter':
+          leftHtml = `<button class="back-btn" type="button" onclick="goBack()" aria-label="返回">${backChevron}</button><h1 class="page-title is-sub">分类与筛选</h1>`;
+          rightHtml = `<button class="header-action-pill" type="button" onclick="navigateTo('subscriptions')">管理订阅</button>`;
+          subtitle = '先选品类，再决定看哪些内容。';
+          break;
+        case 'subscriptions':
+          leftHtml = `<button class="back-btn" type="button" onclick="goBack()" aria-label="返回">${backChevron}</button><h1 class="page-title is-sub">我的订阅</h1>`;
+          rightHtml = '';
+          subtitle = '选你需要的二级品类，随时取消。';
+          break;
+        case 'help':
+          leftHtml = `<button class="back-btn" type="button" onclick="goBack()" aria-label="返回">${backChevron}</button><h1 class="page-title is-sub">帮助与售后</h1>`;
+          rightHtml = '';
+          subtitle = '需要帮忙？一步就能找到。';
+          break;
+      }
+
+      header.innerHTML = `
+        <div class="top-header-row">
+          <div class="header-left">${leftHtml}</div>
+          ${rightHtml}
+        </div>
+        ${subtitle ? `<p class="page-subtitle">${subtitle}</p>` : ''}
+      `;
+
+      main.style.paddingTop = subtitle ? '92px' : '74px';
+    }
+
+    function renderBottomBar() {
+      const bar = document.getElementById('bottomBar');
+      const main = document.getElementById('mainContent');
+      const e = state.elderMode;
+      const indicator = '<div class="home-indicator"></div>';
+      main.style.paddingBottom = (state.view === 'order' && e) ? '132px' : '96px';
+
+      if (['home', 'category', 'me', 'all-products'].includes(state.view)) {
+        const activeTab = state.view === 'all-products' ? 'category' : state.view;
+        bar.innerHTML = `
+          <nav class="tab-nav-grid" aria-label="底部主导航">
+            <button class="tab-item ${activeTab === 'home' ? 'is-active' : ''}" type="button" onclick="navigateTo('home', true)">
+              <span class="tab-icon-wrap">${tabIcons.home}</span>
+              <span>首页</span>
+            </button>
+            <button class="tab-item ${activeTab === 'category' ? 'is-active' : ''}" type="button" onclick="navigateTo('category', true)">
+              <span class="tab-icon-wrap">${tabIcons.category}</span>
+              <span>分类</span>
+            </button>
+            <button class="tab-item ${activeTab === 'compare' ? 'is-active' : ''}" type="button" onclick="navigateTo('compare')">
+              <span class="tab-icon-wrap">${tabIcons.compare}<span class="tab-badge">${state.compareCount}</span></span>
+              <span>选购清单</span>
+            </button>
+            <button class="tab-item ${activeTab === 'me' ? 'is-active' : ''}" type="button" onclick="navigateTo('me', true)">
+              <span class="tab-icon-wrap">${tabIcons.me}</span>
+              <span>我的</span>
+            </button>
+          </nav>
+          ${indicator}
+        `;
+        return;
+      }
+
+      if (state.view === 'search') {
+        bar.innerHTML = `
+          <div class="action-bottom-row">
+            <span style="font-size:14px; font-weight:700; color:var(--text-heading);">已选 ${state.compareCount} 件</span>
+            <button class="btn-primary-green" type="button" onclick="navigateTo('compare')">查看选购清单</button>
+          </div>
+          ${indicator}
+        `;
+      } else if (state.view === 'detail') {
+        if (state.detailType === 'folding-box') {
+          bar.innerHTML = `
+            <button class="btn-primary-green is-full" type="button" onclick="goBack()">返回浏览</button>
+            ${indicator}
+          `;
+        } else if (e) {
+          bar.innerHTML = `
+            <div class="action-bottom-split">
+              <button class="btn-soft-sage" style="height:44px; font-size:13px;" type="button" onclick="navigateTo('help')">客服 / 售后</button>
+              <button class="btn-primary-green" style="height:44px;" type="button" onclick="navigateTo('order')">选购 · ¥169</button>
+            </div>
+            ${indicator}
+          `;
+        } else {
+          bar.innerHTML = `
+            <div class="action-bottom-grid-2">
+              <button class="btn-soft-sage" style="height:42px; font-size:14px;" type="button" onclick="navigateTo('compare')">加入对比</button>
+              <button class="btn-primary-green" style="height:42px;" type="button" onclick="navigateTo('order')">去结算 ¥169</button>
+            </div>
+            ${indicator}
+          `;
+        }
+      } else if (state.view === 'compare') {
+        bar.innerHTML = `
+          <div class="action-bottom-grid-2">
+            <button class="btn-primary-green" style="height:42px; font-size:13px;" type="button" onclick="navigateTo('order')">结算素白 ¥169</button>
+            <button class="btn-soft-sage" style="height:42px; font-size:13px;" type="button" onclick="navigateTo('order')">结算青禾 ¥219</button>
+          </div>
+          ${indicator}
+        `;
+      } else if (state.view === 'order') {
+        if (e) {
+          bar.innerHTML = `
+            <div style="display:flex; flex-direction:column; gap:8px;">
+              <button class="btn-soft-sage is-full" style="height:40px; margin-top:0;" type="button" onclick="navigateTo('help')">客服 / 售后</button>
+              <button class="btn-primary-green is-full" type="button" onclick="openModal('modal-confirm')">确认下单 · ¥169</button>
+            </div>
+            ${indicator}
+          `;
+        } else {
+          bar.innerHTML = `
+            <div class="action-bottom-row">
+              <div>
+                <div class="product-meta">合计</div>
+                <div class="price-text" style="font-size:19px;">¥169</div>
+              </div>
+              <button class="btn-primary-green" style="min-width:190px; height:42px;" type="button" onclick="openModal('modal-confirm')">确认下单</button>
+            </div>
+            ${indicator}
+          `;
+        }
+      } else if (state.view === 'filter') {
+        bar.innerHTML = `
+          <div class="action-bottom-grid-2" style="grid-template-columns:1fr 1fr 1fr;">
+            <button class="btn-soft-sage" style="height:38px;" type="button" onclick="navigateTo('home', true)">首页</button>
+            <button class="btn-primary-green" style="height:38px; font-size:13px;" type="button" onclick="navigateTo('category', true)">分类</button>
+            <button class="btn-soft-sage" style="height:38px;" type="button" onclick="navigateTo('compare')">选购清单</button>
+          </div>
+          ${indicator}
+        `;
+      } else if (state.view === 'subscriptions') {
+        bar.innerHTML = `
+          <button class="btn-primary-green is-full" type="button" onclick="goBack(); showToast('订阅设置已保存')">完成</button>
+          ${indicator}
+        `;
+      } else if (state.view === 'help') {
+        bar.innerHTML = `
+          <button class="btn-primary-green is-full" type="button" onclick="goBack()">返回上一页</button>
+          ${indicator}
+        `;
+      }
+    }
+
+    function applyModeVisibility() {
+      const shell = document.getElementById('appShell');
+      shell.classList.toggle('is-elder', state.elderMode);
+      document.querySelectorAll('.mode-std').forEach(el => {
+        el.style.display = state.elderMode ? 'none' : '';
+      });
+      document.querySelectorAll('.mode-elder').forEach(el => {
+        el.style.display = state.elderMode ? '' : 'none';
+      });
+      updatePromoVisibility();
+    }
+
+    function updatePromoVisibility() {
+      const promoCard = document.getElementById('homePromoCard');
+      if (!promoCard) return;
+      const hidePromo = state.promoBlocked || state.purifyLevel === '纯净';
+      promoCard.style.display = hidePromo ? 'none' : '';
+    }
+
+    function navigateTo(view, resetHistory = false) {
+      if (view !== state.view) {
+        if (resetHistory) {
+          state.history = [];
+        } else {
+          state.history.push(state.view);
+        }
+      }
+      state.view = view;
+      document.querySelectorAll('.view-screen').forEach(s => s.classList.remove('is-active'));
+      const target = document.getElementById('view-' + view);
+      if (target) target.classList.add('is-active');
+
+      renderHeader();
+      renderBottomBar();
+      applyModeVisibility();
+      window.scrollTo({ top: 0, behavior: 'instant' });
+    }
+
+    function goBack() {
+      const prev = state.history.pop() || 'home';
+      state.view = prev;
+      document.querySelectorAll('.view-screen').forEach(s => s.classList.remove('is-active'));
+      document.getElementById('view-' + prev).classList.add('is-active');
+      renderHeader();
+      renderBottomBar();
+      applyModeVisibility();
+      window.scrollTo({ top: 0, behavior: 'instant' });
+    }
+
+    function toggleElderMode() {
+      state.elderMode = !state.elderMode;
+      renderHeader();
+      renderBottomBar();
+      applyModeVisibility();
+      showToast(state.elderMode ? '已切换至纯净适老模式' : '已切换至标准模式');
+    }
+
+    function openDetail(type) {
+      state.detailType = type;
+      document.getElementById('detail-kettle').style.display = type === 'kettle' ? '' : 'none';
+      document.getElementById('detail-folding-box').style.display = type === 'folding-box' ? '' : 'none';
+      navigateTo('detail');
+    }
+
+    function setPurify(val) {
+      state.purifyLevel = val;
+      document.querySelectorAll('[data-group="purify"] .segmented-btn').forEach(btn => {
+        btn.classList.toggle('is-active-dark', btn.dataset.val === val);
+      });
+      updatePromoVisibility();
+      showToast('净化等级：' + val);
+    }
+
+    function setDensity(val) {
+      state.densityLevel = val;
+      document.querySelectorAll('[data-group="density"] .segmented-btn').forEach(btn => {
+        btn.classList.toggle('is-active-light', btn.dataset.val === val);
+      });
+      showToast('信息密度：' + val);
+    }
+
+    function selectHomeChip(btn) {
+      btn.parentElement.querySelectorAll('.filter-chip').forEach(c => c.classList.remove('is-active'));
+      btn.classList.add('is-active');
+    }
+
+    function selectElderHomeTab(btn) {
+      btn.parentElement.querySelectorAll('.elder-tab-pill').forEach(c => c.classList.remove('is-active'));
+      btn.classList.add('is-active');
+    }
+
+    function toggleSwitch(btn) {
+      btn.classList.toggle('is-on');
+    }
+
+    function selectReviewTab(btn, tab) {
+      btn.parentElement.querySelectorAll('.review-tab').forEach(b => b.classList.remove('is-active'));
+      btn.classList.add('is-active');
+      document.getElementById('review-content-buyer').style.display = tab === 'buyer' ? '' : 'none';
+      document.getElementById('review-content-spec').style.display = tab === 'spec' ? '' : 'none';
+    }
+
+    function toggleCompareItem(btn) {
+      const added = btn.textContent.includes('已加入');
+      btn.textContent = added ? '加入对比' : '已加入 ✓';
+      btn.classList.toggle('btn-primary-green', !added);
+      btn.classList.toggle('btn-soft-sage', added);
+      state.compareCount = Math.max(0, state.compareCount + (added ? -1 : 1));
+      renderBottomBar();
+    }
+
+    function toggleDiffOnly() {
+      state.diffOnly = !state.diffOnly;
+      const btn = document.getElementById('diffOnlyBtn');
+      btn.style.background = state.diffOnly ? 'var(--green-primary)' : 'var(--bg-sage)';
+      btn.style.color = state.diffOnly ? '#FFFFFF' : 'var(--text-heading)';
+      document.querySelectorAll('.compare-row[data-diff="false"]').forEach(row => {
+        row.classList.toggle('is-hidden-diff', state.diffOnly);
+      });
+    }
+
+    function removeCompareCol(id) {
+      const col = document.getElementById('col-' + id);
+      if (col) col.style.opacity = '0.38';
+      state.compareCount = Math.max(0, state.compareCount - 1);
+      document.getElementById('compareCount').textContent = state.compareCount;
+      showToast('已从对比清单中移除');
+    }
+
+    function selectL1(btn) {
+      btn.parentElement.querySelectorAll('.l1-btn').forEach(b => b.classList.remove('is-active'));
+      btn.classList.add('is-active');
+    }
+
+    function selectL2(btn) {
+      btn.parentElement.querySelectorAll('.l2-btn').forEach(b => b.classList.remove('is-active'));
+      btn.classList.add('is-active');
+      document.getElementById('filterResultTitle').textContent = btn.textContent;
+    }
+
+    function selectSubTab(btn) {
+      btn.parentElement.querySelectorAll('.filter-chip').forEach(b => {
+        b.classList.remove('is-active');
+        b.classList.add('is-sage');
+      });
+      btn.classList.remove('is-sage');
+      btn.classList.add('is-active');
+    }
+
+    function toggleSubRow(btn) {
+      const sub = btn.classList.toggle('is-subscribed');
+      btn.textContent = sub ? '已订阅' : '订阅';
+    }
+
+    function setFaq(type) {
+      const el = document.getElementById('faqAnswerText');
+      el.textContent = type === 'return'
+        ? '符合条件的商品，签收后 7 天内可申请退货。具体以订单说明为准。'
+        : '所有商品均明码标价，本单满 99 元免运费；偏远地区运费将在确认订单页清晰列明。';
+    }
+
+    function openModal(id) {
+      document.getElementById(id).classList.add('is-open');
+    }
+
+    function closeModal(id) {
+      document.getElementById(id).classList.remove('is-open');
+    }
+
+    function toggleModalSub(btn, label) {
+      const sel = btn.classList.toggle('is-selected');
+      btn.textContent = (sel ? '✓ ' : '+ ') + label;
+    }
+
+    function blockPromoCard() {
+      state.promoBlocked = true;
+      closeModal('modal-promo');
+      updatePromoVisibility();
+      showToast('已屏蔽该品牌推广');
+    }
+
+    let toastTimer;
+    function showToast(msg) {
+      const el = document.getElementById('toastPill');
+      el.textContent = msg;
+      el.classList.add('is-visible');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => el.classList.remove('is-visible'), 2000);
+    }
+
+    // Initialize initial render
+    renderHeader();
+    renderBottomBar();
+    applyModeVisibility();
+  </script>
+</body>
+</html>
